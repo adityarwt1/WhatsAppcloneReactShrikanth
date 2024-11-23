@@ -2,11 +2,17 @@ import React from "react";
 import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
 import styles from "./login.module.scss";
 import icon from "../../assets/whatsApp.svg";
-const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID";
+import { jwtDecode } from "jwt-decode";
 
 const LoginPage: React.FC = () => {
-  const handleLoginSuccess = (credentialResponse: any) => {
-    console.log("Login Success:", credentialResponse);
+  const handleLoginSuccess = (response: any) => {
+    try {
+      console.log("Login Success:", response);
+      const decodedToken = jwtDecode(response?.credential);
+      console.log("Decoded Token:", decodedToken);
+    } catch (error) {
+      console.error("Error decoding token:", error);
+    }
   };
 
   const handleLoginFailure = () => {
@@ -14,23 +20,21 @@ const LoginPage: React.FC = () => {
   };
 
   return (
-    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-      <div className={styles.container}>
-        <div className={styles.box}>
-          <img className={styles.logo} src={icon} alt="WhatsApp" />
-          <h1>Log into WhatsApp Web</h1>
-          <div>
-            Message privately with friends and family using WhatsApp on your
-            browser.
-          </div>
-          <hr />
-          <GoogleLogin
-            onSuccess={handleLoginSuccess}
-            onError={handleLoginFailure}
-          />
+    <div className={styles.container}>
+      <div className={styles.box}>
+        <img className={styles.logo} src={icon} alt="WhatsApp" />
+        <h1>Log into WhatsApp Web</h1>
+        <div>
+          Message privately with friends and family using WhatsApp on your
+          browser.
         </div>
+        <hr />
+        <GoogleLogin
+          onSuccess={handleLoginSuccess}
+          onError={handleLoginFailure}
+        />
       </div>
-    </GoogleOAuthProvider>
+    </div>
   );
 };
 
