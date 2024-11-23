@@ -1,12 +1,12 @@
 import React from "react";
 import logo from "./logo.svg";
 import "./App.css";
-import { Thing } from "@shared/components";
+import LoginPage from "./components/login/Login";
 
 function App() {
   return (
     <div className="App">
-      <Thing />
+      <LoginPage />
     </div>
   );
 }
