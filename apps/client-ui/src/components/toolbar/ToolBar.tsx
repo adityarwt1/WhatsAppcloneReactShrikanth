@@ -8,10 +8,17 @@ import React from "react";
 
 const ToolBar = () => {
   const credentials = useStore((state: IStore) => state.credentials);
+  const profileView = useStore((state: IStore) => state.profileView);
+
+  const setProfileView = useStore((state: IStore) => state.setProfileView);
   const [index, setIndex] = React.useState(0);
 
   const handleOptionClick = (idx: number) => {
     setIndex(idx);
+  };
+
+  const handleProfileClick = () => {
+    setProfileView(!profileView);
   };
 
   return (
@@ -37,17 +44,16 @@ const ToolBar = () => {
         </button>
       </div>
 
-      {/* <img
-        className={styles.profilePicture}
-        src="https://picsum.photos/200/300"
-        alt="Profile picture"
-      /> */}
+      {/* {credentials?.picture && (
+        <img
+          className={styles.profilePicture}
+          src={credentials?.picture}
+          alt="Profile picture"
+        />
+      )} */}
 
       <img
-        onError={(e) => {
-          const target = e.target as HTMLImageElement;
-          console.log("Error loading image:", target.src);
-        }}
+        onClick={handleProfileClick}
         className={styles.profilePicture}
         src={`https://lh3.googleusercontent.com/a/ACg8ocI3utg5ppH18592-WF3IYkBATpwsobcQw_roovCE36tIQM7QIg=s96-c`}
         alt="Profile picture"

@@ -18,4 +18,6 @@ export interface ICredentials {
 export interface IStore {
   credentials: ICredentials | null;
   setCredentials: (newCredentials: any) => void;
+  profileView: boolean;
+  setProfileView: (profileView: boolean) => void;
 }
