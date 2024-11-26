@@ -1,5 +1,5 @@
 import React from "react";
-import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
+import { GoogleLogin } from "@react-oauth/google";
 import styles from "./login.module.scss";
 import icon from "../../assets/whatsApp.svg";
 import { jwtDecode } from "jwt-decode";
@@ -12,8 +12,8 @@ const LoginPage: React.FC = () => {
 
   const handleLoginSuccess = (response: any) => {
     try {
-      console.log("Login Success:", response);
       const decodedToken = jwtDecode(response?.credential);
+
       setCredentials(decodedToken);
 
       console.log("Decoded Token:", decodedToken);
