@@ -1,12 +1,15 @@
 import { IStore } from "../../store/IStore";
 import { useStore } from "../../store/store";
+import DefaultChatPage from "../default-chat-page/DefaultChatPage";
 import styles from "./chat-page.module.scss";
 
 const ChatPage = () => {
   const credentials = useStore((state: IStore) => state.credentials);
   return (
     <>
-      <div className={styles.container}>ChatPage</div>
+      <div className={styles.container}>
+        <DefaultChatPage />
+      </div>
     </>
   );
 };
