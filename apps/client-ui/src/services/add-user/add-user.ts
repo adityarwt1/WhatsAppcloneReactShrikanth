@@ -1,3 +1,5 @@
+// import { HttpMethod } from "@common/shared";
+
 interface IUser {
   id: string;
   name: string;

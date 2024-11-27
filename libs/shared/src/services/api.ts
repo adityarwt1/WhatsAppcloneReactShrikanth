@@ -1,11 +1,4 @@
-import { IApi } from './IApi';
-
-export enum HttpMethod {
-  GET = 'GET',
-  POST = 'POST',
-  PUT = 'PUT',
-  DELETE = 'DELETE',
-}
+import { HttpMethod, IApi } from './IApi';
 
 export class Api implements IApi {
   async get<T>(url: string): Promise<T> {

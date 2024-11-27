@@ -4,3 +4,10 @@ export interface IApi {
   put<T>(url: string, body: any): Promise<T>;
   delete<T>(url: string): Promise<T>;
 }
+
+export enum HttpMethod {
+  GET = 'GET',
+  POST = 'POST',
+  PUT = 'PUT',
+  DELETE = 'DELETE',
+}
