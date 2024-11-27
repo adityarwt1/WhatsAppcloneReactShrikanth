@@ -4,17 +4,21 @@ import styles from "./login.module.scss";
 import icon from "../../assets/whatsApp.svg";
 import { jwtDecode } from "jwt-decode";
 import { useStore } from "../../store/store";
-import { IStore } from "../../store";
+import { ICredentials, IStore } from "../../store";
+import { AddUserService } from "../../services/add-user/AddUserService";
 
 const LoginPage: React.FC = () => {
   const setCredentials = useStore((state: IStore) => state.setCredentials);
-  //   const credentials = useStore((state: IStore) => state.credentials);
+  const credentials = useStore((state: IStore) => state.credentials);
 
-  const handleLoginSuccess = (response: any) => {
+  const handleLoginSuccess = async (response: any) => {
     try {
-      const decodedToken = jwtDecode(response?.credential);
+      const decodedToken: ICredentials = jwtDecode(response?.credential);
 
       setCredentials(decodedToken);
+
+      const addUserService = new AddUserService();
+      await addUserService.addUser(decodedToken);
 
       console.log("Decoded Token:", decodedToken);
     } catch (error) {
