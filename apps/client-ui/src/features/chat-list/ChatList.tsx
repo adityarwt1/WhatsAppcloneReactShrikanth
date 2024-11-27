@@ -5,6 +5,7 @@ import { IoSearchOutline } from "react-icons/io5";
 import React from "react";
 import { ICredentials, useStore } from "../../store";
 import { IoMdArrowBack } from "react-icons/io";
+import { GetUserService } from "../../services/get-user/GetUserService";
 
 const ChatList = () => {
   const [showDialog, setShowDialog] = React.useState(false);
@@ -12,6 +13,9 @@ const ChatList = () => {
   const isProfileView = useStore((state) => state.profileView);
   const setProfileView = useStore((state) => state.setProfileView);
   const credentials = useStore((state) => state.credentials);
+
+  const users = useStore((state) => state.users);
+  const setUsers = useStore((state) => state.setUsers);
 
   const handleOptionClick = () => {
     console.log("Option clicked");
@@ -25,6 +29,16 @@ const ChatList = () => {
   // Set the position of the option dialog based on the button position using ref
   const optionRef = React.useRef<HTMLDivElement>(null);
   const optionButtonRef = React.useRef<HTMLButtonElement>(null);
+
+  async function getUsers(): Promise<void> {
+    const getUsersService = new GetUserService();
+    const users = await getUsersService.getUsers();
+    setUsers(users);
+  }
+
+  React.useEffect(() => {
+    getUsers();
+  }, []);
 
   React.useEffect(() => {
     if (showDialog) {
@@ -67,6 +81,29 @@ const ChatList = () => {
             <IoSearchOutline color="#adbac1" size={18} />{" "}
             <input type="text" placeholder="Search" />
           </div>
+          {/* Chat list */}
+          <div className={styles.chatList}>
+            {users.map(
+              (user, index) =>
+                user.sub !== credentials?.sub && (
+                  <div key={index} className={styles.chatItem}>
+                    <button className={styles.chat}>
+                      {user.picture && (
+                        <img
+                          className={styles.profilePictureIcon}
+                          src={user.picture}
+                          alt="profile picture"
+                        />
+                      )}
+                      <div className={styles.chatDetails}>
+                        <h4>{user.given_name}</h4>
+                        <p>Hey, how are you?</p>
+                      </div>
+                    </button>
+                  </div>
+                )
+            )}
+          </div>
         </>
       ) : (
         <ProfileView
@@ -93,8 +130,8 @@ const ProfileView = (props: {
       <div className={styles.profilePicture}>
         {props.credentials?.picture && (
           <img
-            // src={credentials?.picture}
-            src={`https://lh3.googleusercontent.com/a/ACg8ocI3utg5ppH18592-WF3IYkBATpwsobcQw_roovCE36tIQM7QIg=s96-c`}
+            src={props?.credentials?.picture}
+            // src={`https://lh3.googleusercontent.com/a/ACg8ocI3utg5ppH18592-WF3IYkBATpwsobcQw_roovCE36tIQM7QIg=s96-c`}
             alt="profile picture"
           />
         )}

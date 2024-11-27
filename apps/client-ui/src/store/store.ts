@@ -20,4 +20,6 @@ export const useStore = create<IStore>((set) => ({
   profileView: false,
   setProfileView: (profileView: boolean) =>
     set((state: IStore) => ({ profileView })),
+  users: [],
+  setUsers: (users: ICredentials[]) => set((state: IStore) => ({ users })),
 }));

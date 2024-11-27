@@ -2,16 +2,10 @@
 
 import { ICredentials } from "../../store";
 
-interface IUser {
-  id: string;
-  name: string;
-  email: string;
-}
-
 const url = "http://localhost:8000";
 
 export class AddUserService {
-  async addUser(user: ICredentials): Promise<IUser> {
+  async addUser(user: ICredentials): Promise<ICredentials> {
     const response = await fetch(`${url}/add`, {
       method: "POST",
       body: JSON.stringify({

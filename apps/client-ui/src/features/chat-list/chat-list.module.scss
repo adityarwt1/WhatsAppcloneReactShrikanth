@@ -129,6 +129,78 @@ caption {
   color: #008069;
 }
 
+.chat {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 24px;
+  height: 60px;
+  gap: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.chatItem {
+  position: relative;
+  width: 100%;
+}
+
+.chatItem::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 80px;
+  width: 75%;
+  height: 1px;
+  background-color: rgba(204, 204, 204, 0.2); /* Border color */
+}
+
+.chatItem:hover {
+  background-color: #212e36;
+}
+
+.chatItem:hover::before {
+  width: 0;
+  background-color: transparent;
+}
+
+.profilePictureIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+hr {
+  // width: 100%;
+  margin: 0px 0 0px 30px;
+  width: 90%;
+}
+
+.chatList {
+  margin-top: 20px;
+}
+
+.chatDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  // padding: 0 22px;
+  box-sizing: border-box;
+  color: #e9edef;
+  h3 {
+    margin: 5px 0;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .wrapper {
     display: none;

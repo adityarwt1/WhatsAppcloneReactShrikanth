@@ -16,8 +16,13 @@ export interface ICredentials {
 }
 
 export interface IStore {
+  // Credentials of the user
   credentials: ICredentials | null;
   setCredentials: (newCredentials: any) => void;
+  // Whether the profile view is open
   profileView: boolean;
   setProfileView: (profileView: boolean) => void;
+  // List of all the users
+  users: ICredentials[];
+  setUsers: (users: ICredentials[]) => void;
 }

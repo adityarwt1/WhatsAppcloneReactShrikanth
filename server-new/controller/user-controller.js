@@ -2,7 +2,7 @@ import User from "../model/User.js";
 
 export const addUser = async (request, response) => {
   try {
-    let exist = await User.findOne({ sub: request.body.sub });
+    let exist = await User.findOne({ sub: request.body.user.sub });
 
     if (exist) {
       response.status(200).json("user already exists");
@@ -17,7 +17,7 @@ export const addUser = async (request, response) => {
   }
 };
 
-export const getUser = async (request, response) => {
+export const getUsers = async (request, response) => {
   try {
     const user = await User.find({});
     response.status(200).json(user);
