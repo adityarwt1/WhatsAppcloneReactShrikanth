@@ -156,7 +156,8 @@ caption {
   background-color: rgba(204, 204, 204, 0.2); /* Border color */
 }
 
-.chatItem:hover {
+.chatItem:hover,
+.selected {
   background-color: #212e36;
 }
 

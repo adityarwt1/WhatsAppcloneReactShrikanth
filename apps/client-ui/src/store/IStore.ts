@@ -27,5 +27,5 @@ export interface IStore {
   setUsers: (users: ICredentials[]) => void;
   // Selected Chat
   selectedChat: ICredentials | null;
-  setSelectedChat: (selectedChat: ICredentials) => void;
+  setSelectedChat: (selectedChat: ICredentials | null) => void;
 }

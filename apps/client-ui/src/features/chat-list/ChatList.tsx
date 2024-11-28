@@ -18,6 +18,7 @@ const ChatList = () => {
   const users = useStore((state) => state.users);
   const setUsers = useStore((state) => state.setUsers);
 
+  const selectedChat = useStore((state) => state.selectedChat);
   const setSelectedChat = useStore((state) => state.setSelectedChat);
 
   const handleOptionClick = () => {
@@ -29,7 +30,12 @@ const ChatList = () => {
     setProfileView(false);
   };
 
-  const handleChatClick = (user: ICredentials) => {
+  const handleChatClick = (
+    user: ICredentials | null,
+    e?: React.MouseEvent<HTMLButtonElement | HTMLDivElement>
+  ) => {
+    // prevent event from bubbling
+    e?.stopPropagation();
     setSelectedChat(user);
   };
 
@@ -39,8 +45,12 @@ const ChatList = () => {
 
   async function getUsers(): Promise<void> {
     const getUsersService = new GetUserService();
-    const users = await getUsersService.getUsers();
-    setUsers(users);
+    try {
+      const users = await getUsersService.getUsers();
+      setUsers(users);
+    } catch (error) {
+      throw error;
+    }
   }
 
   React.useEffect(() => {
@@ -61,7 +71,7 @@ const ChatList = () => {
   }, [showDialog]);
 
   return (
-    <div className={styles.wrapper}>
+    <div onClick={(e) => handleChatClick(null, e)} className={styles.wrapper}>
       {!isProfileView ? (
         <>
           {/* Header */}
@@ -90,29 +100,35 @@ const ChatList = () => {
           </div>
           {/* Chat list */}
           <div className={styles.chatList}>
-            {users?.map(
-              (user, index) =>
-                user.sub !== credentials?.sub && (
-                  <div key={index} className={styles.chatItem}>
-                    <button
-                      onClick={() => handleChatClick(user)}
-                      className={styles.chat}
+            {Array.isArray(users) &&
+              users?.map(
+                (user, index) =>
+                  user.sub !== credentials?.sub && (
+                    <div
+                      key={index}
+                      className={`${styles.chatItem} ${
+                        user.sub === selectedChat?.sub ? styles.selected : ""
+                      }`}
                     >
-                      {user.picture && (
-                        <img
-                          className={styles.profilePictureIcon}
-                          src={user.picture}
-                          alt="profile picture"
-                        />
-                      )}
-                      <div className={styles.chatDetails}>
-                        <h4>{user.given_name}</h4>
-                        <p>Hey, how are you?</p>
-                      </div>
-                    </button>
-                  </div>
-                )
-            )}
+                      <button
+                        onClick={(e) => handleChatClick(user, e)}
+                        className={styles.chat}
+                      >
+                        {user.picture && (
+                          <img
+                            className={styles.profilePictureIcon}
+                            src={user.picture}
+                            alt="profile picture"
+                          />
+                        )}
+                        <div className={styles.chatDetails}>
+                          <h4>{user.given_name}</h4>
+                          <p>Hey, how are you?</p>
+                        </div>
+                      </button>
+                    </div>
+                  )
+              )}
           </div>
         </>
       ) : (
