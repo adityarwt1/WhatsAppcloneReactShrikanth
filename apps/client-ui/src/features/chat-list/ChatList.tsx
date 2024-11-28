@@ -4,7 +4,7 @@ import { IoEllipsisVertical } from "react-icons/io5";
 import { IoSearchOutline } from "react-icons/io5";
 import React from "react";
 import { ICredentials, useStore } from "../../store";
-import { IoMdArrowBack } from "react-icons/io";
+import { IoMdClose } from "react-icons/io";
 import { GetUserService } from "../../services/get-user/GetUserService";
 
 const ChatList = () => {
@@ -12,10 +12,13 @@ const ChatList = () => {
 
   const isProfileView = useStore((state) => state.profileView);
   const setProfileView = useStore((state) => state.setProfileView);
+
   const credentials = useStore((state) => state.credentials);
 
   const users = useStore((state) => state.users);
   const setUsers = useStore((state) => state.setUsers);
+
+  const setSelectedChat = useStore((state) => state.setSelectedChat);
 
   const handleOptionClick = () => {
     console.log("Option clicked");
@@ -24,6 +27,10 @@ const ChatList = () => {
 
   const handleBackClick = () => {
     setProfileView(false);
+  };
+
+  const handleChatClick = (user: ICredentials) => {
+    setSelectedChat(user);
   };
 
   // Set the position of the option dialog based on the button position using ref
@@ -78,16 +85,19 @@ const ChatList = () => {
           </div>
           {/* Search and filters */}
           <div className={styles.search}>
-            <IoSearchOutline color="#adbac1" size={18} />{" "}
+            <IoSearchOutline color="#adbac1" size={18} />
             <input type="text" placeholder="Search" />
           </div>
           {/* Chat list */}
           <div className={styles.chatList}>
-            {users.map(
+            {users?.map(
               (user, index) =>
                 user.sub !== credentials?.sub && (
                   <div key={index} className={styles.chatItem}>
-                    <button className={styles.chat}>
+                    <button
+                      onClick={() => handleChatClick(user)}
+                      className={styles.chat}
+                    >
                       {user.picture && (
                         <img
                           className={styles.profilePictureIcon}
@@ -124,7 +134,7 @@ const ProfileView = (props: {
       <div className={styles.headerWrapper}>
         <h2 className={styles.profile}>Profile</h2>
         <button className={styles.backButton} onClick={props.handleBackClick}>
-          <IoMdArrowBack color="#adbac1" size={22} />
+          <IoMdClose color="#adbac1" size={22} />
         </button>
       </div>
       <div className={styles.profilePicture}>

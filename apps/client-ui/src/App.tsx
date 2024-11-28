@@ -1,7 +1,6 @@
 import "./App.css";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import ChatWrapper from "./features/chat-wrapper/ChatWrapper";
-import { Thing } from "@common/shared";
 
 function App() {
   const GOOGLE_CLIENT_ID =

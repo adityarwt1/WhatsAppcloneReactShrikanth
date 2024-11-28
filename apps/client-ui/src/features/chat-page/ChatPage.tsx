@@ -1,17 +1,16 @@
-import React from "react";
 import { IStore } from "../../store/IStore";
 import { useStore } from "../../store/store";
 import DefaultChatPage from "../default-chat-page/DefaultChatPage";
+import SelectedChat from "../select-chat/SelectedChat";
 import styles from "./chat-page.module.scss";
-import { AddUserService } from "../../services/add-user/AddUserService";
 
 const ChatPage = () => {
-  // const credentials = useStore((state: IStore) => state.credentials);
+  const selectedChat = useStore((state: IStore) => state.selectedChat);
 
   return (
     <>
       <div className={styles.container}>
-        <DefaultChatPage />
+        {selectedChat ? <SelectedChat /> : <DefaultChatPage />}
       </div>
     </>
   );
