@@ -30,3 +30,15 @@
   display: flex;
   gap: 20px;
 }
+
+.chatStatus {
+  font-size: 12px;
+  color: #e9edef;
+  opacity: 0.7;
+}
+
+.detailsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}

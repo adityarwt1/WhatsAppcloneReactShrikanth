@@ -39,11 +39,7 @@ const SelectedChat = () => {
         conversationId: conversation?._id,
       };
 
-      // console.log("Updated Conversation===>", updatedConversation);
-
       setConversation(updatedConversation);
-      // console.log("Conversation===>", conversation);
-      // console.log("currentConversation===>", currentConversation);
       if (currentConversation?.conversationId) await getMessages();
     };
 

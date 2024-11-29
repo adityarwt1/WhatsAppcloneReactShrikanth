@@ -37,6 +37,12 @@ const ChatList = () => {
 
   const messages = useStore((state) => state.messages);
 
+  const socket = useStore((state) => state.socket);
+
+  //  Active users
+  const setActiveUsers = useStore((state) => state.setActiveUsers);
+  // const activeUsers = useStore((state) => state.socket);
+
   const handleOptionClick = () => {
     setShowDialog(!showDialog);
   };
@@ -133,6 +139,13 @@ const ChatList = () => {
       }
     }
   }, [showDialog]);
+
+  React.useEffect(() => {
+    socket?.current?.emit("addUsers", credentials);
+    socket?.current?.on("getUsers", (users: ICredentials[]) => {
+      setActiveUsers(users);
+    });
+  }, [credentials]);
 
   return (
     <div onClick={(e) => handleChatClick(null, e)} className={styles.wrapper}>

@@ -9,6 +9,9 @@ const Header = () => {
   const selectedChat: ICredentials | null = useStore(
     (state) => state.selectedChat
   );
+  const activeUsers = useStore((state) => state.activeUsers);
+
+  console.log("activeUsers===>", activeUsers);
 
   return (
     <div className={styles.wrapper}>
@@ -18,7 +21,14 @@ const Header = () => {
           src={selectedChat?.picture}
           alt="chat icon"
         />
-        <div className={styles.chatName}>{selectedChat?.given_name}</div>
+        <div className={styles.detailsWrapper}>
+          <div className={styles.chatName}>{selectedChat?.given_name}</div>
+          <div className={styles.chatStatus}>
+            {activeUsers.find((user) => user.sub === selectedChat?.sub)
+              ? "Online"
+              : "Offline"}
+          </div>
+        </div>
       </div>
 
       <div className={styles.actions}>

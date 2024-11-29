@@ -39,6 +39,14 @@ export interface IStore {
   // Messages
   messages: IMessage[];
   setMessages: (messages: IMessage[]) => void;
+
+  // Socket
+  socket: any;
+  setSocket: (socket: any) => void;
+
+  // Set active users
+  activeUsers: ICredentials[];
+  setActiveUsers: (activeUsers: ICredentials[]) => void;
 }
 
 export interface IConversation {

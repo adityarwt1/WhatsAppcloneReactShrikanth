@@ -34,4 +34,13 @@ export const useStore = create<IStore>((set) => ({
   // Messages
   messages: [],
   setMessages: (messages: any[]) => set((state: IStore) => ({ messages })),
+
+  // socket
+  socket: null,
+  setSocket: (socket: any) => set((state: IStore) => ({ socket })),
+
+  // Active users
+  activeUsers: [],
+  setActiveUsers: (activeUsers: ICredentials[]) =>
+    set((state: IStore) => ({ activeUsers })),
 }));
