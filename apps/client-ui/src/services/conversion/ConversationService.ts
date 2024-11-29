@@ -9,6 +9,7 @@ export interface IConversationResponse {
   __v: number;
   _id: string;
   members: string[];
+  message: string;
 }
 
 class ConversationService extends Api {
@@ -34,6 +35,26 @@ class ConversationService extends Api {
   }): Promise<IConversationResponse> {
     try {
       const response = await fetch(`${url}/conversation/get`, {
+        method: "POST",
+        body: JSON.stringify({
+          data,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      return response.json();
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async getAllConversations(data: {
+    senderId: string;
+    receiverId: string;
+  }): Promise<IConversationResponse[]> {
+    try {
+      const response = await fetch(`${url}/conversation/all`, {
         method: "POST",
         body: JSON.stringify({
           data,

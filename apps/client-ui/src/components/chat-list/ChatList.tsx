@@ -6,13 +6,20 @@ import React from "react";
 import { ICredentials, useStore } from "../../store";
 import { IoMdClose } from "react-icons/io";
 import { GetUserService } from "../../services/get-user/GetUserService";
-import { conversationService } from "../../services/conversion/ConversationService";
+import {
+  conversationService,
+  IConversationResponse,
+} from "../../services/conversion/ConversationService";
 
 const ChatList = () => {
   const [showDialog, setShowDialog] = React.useState(false);
   const [filteredUsers, setFilteredUsers] = React.useState<
     ICredentials[] | null
   >(null);
+
+  const [allConversations, setAllConversations] = React.useState<
+    IConversationResponse[]
+  >([]);
 
   const isProfileView = useStore((state) => state.profileView);
   const setProfileView = useStore((state) => state.setProfileView);
@@ -27,6 +34,8 @@ const ChatList = () => {
 
   const conversation = useStore((state) => state.conversation);
   const setConversation = useStore((state) => state.setConversation);
+
+  const messages = useStore((state) => state.messages);
 
   const handleOptionClick = () => {
     setShowDialog(!showDialog);
@@ -83,9 +92,30 @@ const ChatList = () => {
     }
   }
 
+  async function getAllConversations(): Promise<void> {
+    try {
+      const conversations = await conversationService.getAllConversations({
+        senderId: credentials?.sub!,
+        receiverId: credentials?.sub!,
+      });
+      console.log("Conversations===>", conversations);
+      setAllConversations([...conversations]);
+    } catch (error) {
+      throw error;
+    }
+  }
+
   React.useEffect(() => {
     getUsers();
+    getAllConversations();
   }, []);
+
+  React.useEffect(() => {
+    console.log("New Messages===>", messages);
+    setTimeout(() => {
+      getAllConversations();
+    }, 100);
+  }, [messages]);
 
   React.useEffect(() => {
     setFilteredUsers(users);
@@ -161,7 +191,16 @@ const ChatList = () => {
                         )}
                         <div className={styles.chatDetails}>
                           <h4>{user.given_name}</h4>
-                          <p>Hey, how are you?</p>
+                          <p>
+                            {
+                              allConversations.find((conv) => {
+                                return (
+                                  conv?.members.includes(user.sub) &&
+                                  conv?.members.includes(credentials!.sub)
+                                );
+                              })?.message
+                            }
+                          </p>
                         </div>
                       </button>
                     </div>

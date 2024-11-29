@@ -15,6 +15,8 @@ const ChatInputSection = () => {
    */
 
   const currentConversation = useStore((state: IStore) => state.conversation);
+  const messages = useStore((state: IStore) => state.messages);
+  const setMessages = useStore((state: IStore) => state.setMessages);
 
   const [text, setText] = React.useState("");
 
@@ -34,6 +36,8 @@ const ChatInputSection = () => {
     };
 
     console.log("Message===>", message);
+
+    setMessages([...messages, message]);
 
     try {
       await conversationService.addNewMessage(message);

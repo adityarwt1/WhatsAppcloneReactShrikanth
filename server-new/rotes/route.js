@@ -7,6 +7,7 @@ import {
 import {
   createConversation,
   getConversation,
+  getConversations,
 } from "../controller/conversation-controller.js";
 const route = express.Router();
 
@@ -15,6 +16,7 @@ route.get("/users", getUsers);
 
 route.post("/conversation/add", createConversation);
 route.post("/conversation/get", getConversation);
+route.post("/conversation/all", getConversations);
 
 route.post("/message/add", addNewMessage);
 route.get("/message/:id", getMessages);

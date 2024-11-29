@@ -38,3 +38,16 @@ export const getConversation = async (request, response) => {
     return response.status(500).json(error.message);
   }
 };
+
+export const getConversations = async (request, response) => {
+  // Get all the conversations
+  try {
+    const conversations = await Conversation.find({
+      members: { $in: [request.body.data.senderId] },
+    });
+
+    return response.status(200).json(conversations);
+  } catch (error) {
+    return response.status(500).json(error.message);
+  }
+};
