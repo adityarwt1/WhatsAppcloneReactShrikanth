@@ -7,6 +7,13 @@ const Messages = () => {
   const messages = useStore((state) => state.messages);
   const credentials = useStore((state) => state.credentials);
 
+  React.useEffect(() => {
+    const el = document.querySelector(`.${styles.wrapper}`);
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [messages]);
+
   return (
     <div className={styles.wrapper}>
       {messages.map((message, index) => (
