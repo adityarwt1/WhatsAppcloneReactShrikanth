@@ -1,14 +1,22 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
+import dotenv from "dotenv";
 
-const Connection = async (username, password) => {
-    const URL = `mongodb+srv://${username}:${password}@whatsapp-clone.fqers4o.mongodb.net/`;
-    try {
-        await mongoose.connect(URL, { useUnifiedTopology: true, useNewUrlParser: true, useFindAndModify: false });
-        console.log('Database Connected Succesfully');
-    } catch(error) {
-        console.log('Error: ', error.message);
-    }
+dotenv.config();
 
+const USERNAME = process.env.DB_USERNAME;
+const PASSWORD = process.env.DB_PASSWORD;
+
+const Connection = async () => {
+  const url = `mongodb+srv://${USERNAME}:${PASSWORD}@clone-whatsapp.xcpac.mongodb.net/?retryWrites=true&w=majority&appName=clone-whatsapp`;
+  try {
+    console.log("Connecting to the database");
+    await mongoose.connect(url, {
+      useUnifiedTopology: true,
+    });
+    console.log("Database connected successfully");
+  } catch (error) {
+    console.log("Error while connecting to the database", error);
+  }
 };
 
 export default Connection;

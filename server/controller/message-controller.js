@@ -1,25 +1,28 @@
-import Message from "../modal/Message.js";
-import Conversation from '../modal/Conversation.js';
+import Message from "../model/Message.js";
+import Conversation from "../model/Conversation.js";
 
+export const addNewMessage = async (request, response) => {
+  try {
+    const newMessage = request.body?.message;
+    const message = new Message(newMessage);
+    await message.save();
 
-export const newMessage = async (request, response) => {
-    const newMessage = new Message(request.body);
-    try {
-        await newMessage.save();
-        await Conversation.findByIdAndUpdate(request.body.conversationId, { message: request.body.text });
-        response.status(200).json("Message has been sent successfully");
-    } catch (error) {
-        response.status(500).json(error);
-    }
+    await Conversation.findByIdAndUpdate(request.body.message?.conversationId, {
+      message: request.body.message?.text,
+    });
 
-}
+    return response.status(200).json("Message added successfully");
+  } catch (error) {
+    return response.status(500).json(error);
+  }
+};
 
-export const getMessage = async (request, response) => {
-    try {
-        const messages = await Message.find({ conversationId: request.params.id });
-        response.status(200).json(messages);
-    } catch (error) {
-        response.status(500).json(error);
-    }
+export const getMessages = async (request, response) => {
+  try {
+    const messages = await Message.find({ conversationId: request.params.id });
 
-}
+    return response.status(200).json(messages);
+  } catch (error) {
+    return response.status(500).json(error);
+  }
+};
