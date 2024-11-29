@@ -6,7 +6,6 @@ export class GetUserService {
   async getUsers(): Promise<ICredentials[]> {
     const response = await fetch(`${url}/users`);
     const resp = await response.json();
-    console.log("Users-->", resp);
     return resp;
   }
 }

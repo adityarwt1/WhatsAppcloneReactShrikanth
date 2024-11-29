@@ -25,8 +25,10 @@ const ChatList = () => {
   const selectedChat = useStore((state) => state.selectedChat);
   const setSelectedChat = useStore((state) => state.setSelectedChat);
 
+  const conversation = useStore((state) => state.conversation);
+  const setConversation = useStore((state) => state.setConversation);
+
   const handleOptionClick = () => {
-    console.log("Option clicked");
     setShowDialog(!showDialog);
   };
 
@@ -41,10 +43,17 @@ const ChatList = () => {
     // prevent event from bubbling
     e?.stopPropagation();
     setSelectedChat(user);
-    await conversationService.setConversation({
-      senderId: credentials?.sub!,
-      receiverId: user?.sub!,
-    });
+    if (user) {
+      const conversation = {
+        senderId: credentials?.sub!,
+        receiverId: user?.sub!,
+        conversationId: null,
+      };
+      setConversation(conversation);
+      await conversationService.createConversation(conversation);
+    } else {
+      setConversation(null);
+    }
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -52,8 +61,6 @@ const ChatList = () => {
     const filteredUsers = users?.filter((user) =>
       user.given_name.toLowerCase().includes(searchValue.toLowerCase())
     );
-    console.log("filtered users", filteredUsers);
-    console.log("search value", searchValue);
 
     if (searchValue === "") {
       setFilteredUsers(users);

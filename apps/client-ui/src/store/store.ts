@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { ICredentials, IStore } from "./IStore";
+import { ICredentials, IStore, IConversation } from "./IStore";
 
 export const useStore = create<IStore>((set) => ({
   // credentials: {
@@ -27,5 +27,11 @@ export const useStore = create<IStore>((set) => ({
     set((state: IStore) => ({ selectedChat })),
 
   // Conversation
-  // conversation,
+  conversation: null,
+  setConversation: (conversation: IConversation | null) =>
+    set((state: IStore) => ({ conversation })),
+
+  // Messages
+  messages: [],
+  setMessages: (messages: any[]) => set((state: IStore) => ({ messages })),
 }));

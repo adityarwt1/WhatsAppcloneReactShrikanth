@@ -19,18 +19,38 @@ export interface IStore {
   // Credentials of the user
   credentials: ICredentials | null;
   setCredentials: (newCredentials: any) => void;
+
   // Whether the profile view is open
   profileView: boolean;
   setProfileView: (profileView: boolean) => void;
+
   // List of all the users
   users: ICredentials[];
   setUsers: (users: ICredentials[]) => void;
+
   // Selected Chat
   selectedChat: ICredentials | null;
   setSelectedChat: (selectedChat: ICredentials | null) => void;
+
+  // Conversation
+  conversation: IConversation | null;
+  setConversation: (conversation: IConversation | null) => void;
+
+  // Messages
+  messages: IMessage[];
+  setMessages: (messages: IMessage[]) => void;
 }
 
 export interface IConversation {
   senderId: string;
   receiverId: string;
+  conversationId: string | null;
+}
+
+export interface IMessage {
+  senderId: string;
+  receiverId: string;
+  conversationId: string;
+  text: string;
+  type: string;
 }
