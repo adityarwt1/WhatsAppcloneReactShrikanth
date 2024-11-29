@@ -17,6 +17,7 @@ const ChatInputSection = () => {
   const currentConversation = useStore((state: IStore) => state.conversation);
   const messages = useStore((state: IStore) => state.messages);
   const setMessages = useStore((state: IStore) => state.setMessages);
+  const socket = useStore((state) => state.socket);
 
   const [text, setText] = React.useState("");
 
@@ -26,7 +27,6 @@ const ChatInputSection = () => {
   };
 
   const sendText = async () => {
-    console.log("Send message", text);
     const message: IMessage = {
       senderId: currentConversation?.senderId!,
       receiverId: currentConversation?.receiverId!,
@@ -35,11 +35,10 @@ const ChatInputSection = () => {
       type: "text",
     };
 
-    console.log("Message===>", message);
-
     setMessages([...messages, message]);
 
     try {
+      socket?.current?.emit("sendMessage", message);
       await conversationService.addNewMessage(message);
     } catch (error) {
       throw error;
@@ -62,7 +61,6 @@ const ChatInputSection = () => {
           onChange={handleInputChange}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
-              console.log("Send message", text);
               sendText();
             }
           }}

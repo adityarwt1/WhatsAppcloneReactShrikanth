@@ -104,7 +104,6 @@ const ChatList = () => {
         senderId: credentials?.sub!,
         receiverId: credentials?.sub!,
       });
-      console.log("Conversations===>", conversations);
       setAllConversations([...conversations]);
     } catch (error) {
       throw error;
@@ -117,7 +116,6 @@ const ChatList = () => {
   }, []);
 
   React.useEffect(() => {
-    console.log("New Messages===>", messages);
     setTimeout(() => {
       getAllConversations();
     }, 100);

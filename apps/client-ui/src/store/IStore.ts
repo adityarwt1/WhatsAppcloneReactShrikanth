@@ -61,4 +61,5 @@ export interface IMessage {
   conversationId: string;
   text: string;
   type: string;
+  createdAt?: string;
 }

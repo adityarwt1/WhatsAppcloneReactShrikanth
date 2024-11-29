@@ -11,8 +11,6 @@ const Header = () => {
   );
   const activeUsers = useStore((state) => state.activeUsers);
 
-  console.log("activeUsers===>", activeUsers);
-
   return (
     <div className={styles.wrapper}>
       <div className={styles.profileDetails}>

@@ -86,7 +86,6 @@ class ConversationService extends Api {
 
   // Get messages of a conversation
   getMessages = async (conversationId: string) => {
-    console.log("conversationId in API call===>", conversationId);
     try {
       let response = await fetch(`${url}/message/${conversationId}`);
       return response.json();
