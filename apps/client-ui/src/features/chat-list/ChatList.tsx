@@ -6,9 +6,13 @@ import React from "react";
 import { ICredentials, useStore } from "../../store";
 import { IoMdClose } from "react-icons/io";
 import { GetUserService } from "../../services/get-user/GetUserService";
+import { conversationService } from "../../services/conversion/ConversationService";
 
 const ChatList = () => {
   const [showDialog, setShowDialog] = React.useState(false);
+  const [filteredUsers, setFilteredUsers] = React.useState<
+    ICredentials[] | null
+  >(null);
 
   const isProfileView = useStore((state) => state.profileView);
   const setProfileView = useStore((state) => state.setProfileView);
@@ -30,13 +34,32 @@ const ChatList = () => {
     setProfileView(false);
   };
 
-  const handleChatClick = (
+  const handleChatClick = async (
     user: ICredentials | null,
     e?: React.MouseEvent<HTMLButtonElement | HTMLDivElement>
   ) => {
     // prevent event from bubbling
     e?.stopPropagation();
     setSelectedChat(user);
+    await conversationService.setConversation({
+      senderId: credentials?.sub!,
+      receiverId: user?.sub!,
+    });
+  };
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const searchValue = e.target.value;
+    const filteredUsers = users?.filter((user) =>
+      user.given_name.toLowerCase().includes(searchValue.toLowerCase())
+    );
+    console.log("filtered users", filteredUsers);
+    console.log("search value", searchValue);
+
+    if (searchValue === "") {
+      setFilteredUsers(users);
+    } else {
+      setFilteredUsers(filteredUsers);
+    }
   };
 
   // Set the position of the option dialog based on the button position using ref
@@ -56,6 +79,10 @@ const ChatList = () => {
   React.useEffect(() => {
     getUsers();
   }, []);
+
+  React.useEffect(() => {
+    setFilteredUsers(users);
+  }, [users]);
 
   React.useEffect(() => {
     if (showDialog) {
@@ -96,12 +123,16 @@ const ChatList = () => {
           {/* Search and filters */}
           <div className={styles.search}>
             <IoSearchOutline color="#adbac1" size={18} />
-            <input type="text" placeholder="Search" />
+            <input
+              onChange={handleSearchChange}
+              type="text"
+              placeholder="Search"
+            />
           </div>
           {/* Chat list */}
           <div className={styles.chatList}>
-            {Array.isArray(users) &&
-              users?.map(
+            {Array.isArray(filteredUsers) &&
+              filteredUsers?.map(
                 (user, index) =>
                   user.sub !== credentials?.sub && (
                     <div

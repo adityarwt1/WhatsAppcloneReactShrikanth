@@ -29,3 +29,8 @@ export interface IStore {
   selectedChat: ICredentials | null;
   setSelectedChat: (selectedChat: ICredentials | null) => void;
 }
+
+export interface IConversation {
+  senderId: string;
+  receiverId: string;
+}
