@@ -22,32 +22,40 @@ const SelectedChat = () => {
    */
   useEffect(() => {
     const getMessages = async () => {
-      let messages = await conversationService.getMessages(
-        currentConversation!.conversationId!
-      );
+      if (currentConversation?.conversationId) {
+        let messages = await conversationService.getMessages(
+          currentConversation.conversationId
+        );
 
-      setMessages(messages);
+        setMessages(messages || []);
+      }
     };
 
     const getConversation = async () => {
-      let conversation = await conversationService.getConversation(
-        currentConversation!
-      );
+      if (currentConversation) {
+        let conversation = await conversationService.getConversation(
+          currentConversation
+        );
 
-      let updatedConversation = {
-        senderId: currentConversation?.senderId!,
-        receiverId: currentConversation?.receiverId!,
-        conversationId: conversation?._id,
-      };
+        let updatedConversation = {
+          senderId: currentConversation.senderId,
+          receiverId: currentConversation.receiverId,
+          conversationId: conversation?._id || null,
+        };
 
-      setConversation(updatedConversation);
-      if (currentConversation?.conversationId) await getMessages();
+        setConversation(updatedConversation);
+        if (conversation?._id) {
+          updatedConversation.conversationId = conversation._id;
+          setConversation(updatedConversation);
+          await getMessages();
+        }
+      }
     };
 
-    setTimeout(() => {
+    if (currentConversation) {
       getConversation();
-    }, 100);
-  }, [currentConversation?.conversationId]);
+    }
+  }, [currentConversation, setConversation, setMessages]);
 
   return (
     <div>

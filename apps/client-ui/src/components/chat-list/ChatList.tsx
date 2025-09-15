@@ -60,12 +60,16 @@ const ChatList = () => {
     setSelectedChat(user);
     if (user) {
       const conversation = {
-        senderId: credentials?.sub!,
-        receiverId: user?.sub!,
+        senderId: credentials!.sub,
+        receiverId: user.sub,
         conversationId: null,
       };
       setConversation(conversation);
-      await conversationService.createConversation(conversation);
+      try {
+        await conversationService.createConversation(conversation);
+      } catch (error) {
+        console.error("Error creating conversation:", error);
+      }
     } else {
       setConversation(null);
     }
@@ -100,25 +104,30 @@ const ChatList = () => {
 
   async function getAllConversations(): Promise<void> {
     try {
-      const conversations = await conversationService.getAllConversations({
-        senderId: credentials?.sub!,
-        receiverId: credentials?.sub!,
-      });
-      setAllConversations([...conversations]);
+      if (credentials?.sub) {
+        const conversations = await conversationService.getAllConversations({
+          senderId: credentials.sub,
+          receiverId: credentials.sub,
+        });
+        setAllConversations(conversations || []);
+      }
     } catch (error) {
+      console.error("Error getting conversations:", error);
       throw error;
     }
   }
 
   React.useEffect(() => {
-    getUsers();
-    getAllConversations();
-  }, []);
+    if (credentials) {
+      getUsers();
+      getAllConversations();
+    }
+  }, [credentials]);
 
   React.useEffect(() => {
-    setTimeout(() => {
+    if (credentials) {
       getAllConversations();
-    }, 100);
+    }
   }, [messages]);
 
   React.useEffect(() => {
@@ -139,10 +148,12 @@ const ChatList = () => {
   }, [showDialog]);
 
   React.useEffect(() => {
-    socket?.current?.emit("addUsers", credentials);
-    socket?.current?.on("getUsers", (users: ICredentials[]) => {
-      setActiveUsers(users);
-    });
+    if (socket?.current && credentials) {
+      socket.current.emit("addUsers", credentials);
+      socket.current.on("getUsers", (users: ICredentials[]) => {
+        setActiveUsers(users || []);
+      });
+    }
   }, [credentials]);
 
   return (

@@ -12,7 +12,7 @@ const ChatWrapper = () => {
   const socket = useRef<ReturnType<typeof io>>();
 
   React.useEffect(() => {
-    socket.current = io("ws://localhost:9000");
+    socket.current = io("http://localhost:8000");
     setSocket(socket);
   }, []);
 

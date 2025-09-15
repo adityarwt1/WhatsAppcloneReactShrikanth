@@ -30,28 +30,28 @@ const Messages = () => {
     if (newMessage) {
       if (
         newMessage.receiverId === credentials?.sub &&
-        conversation?.conversationId === newMessage.conversationId
+        newMessage.conversationId === conversation?.conversationId
       ) {
         setMessages([...messages, newMessage]);
         setNewMessage(undefined);
       }
     }
-  }, [newMessage]);
+  }, [newMessage, credentials?.sub, conversation?.conversationId, messages, setMessages]);
 
   return (
     <div className={styles.wrapper}>
       {messages.map((message, index) => (
-        <>
+        <React.Fragment key={index}>
           {message.senderId === credentials?.sub ? (
-            <div className={styles.sent} key={index}>
+            <div className={styles.sent}>
               <Message type="SENT" message={message} />
             </div>
           ) : (
-            <div className={styles.received} key={index}>
+            <div className={styles.received}>
               <Message type="RECEIVED" message={message} />
             </div>
           )}
-        </>
+        </React.Fragment>
       ))}
     </div>
   );

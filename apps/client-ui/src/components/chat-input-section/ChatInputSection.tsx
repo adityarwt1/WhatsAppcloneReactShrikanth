@@ -27,26 +27,28 @@ const ChatInputSection = () => {
   };
 
   const sendText = async () => {
+    if (!text.trim() || !currentConversation?.conversationId) {
+      return;
+    }
+
     const message: IMessage = {
-      senderId: currentConversation?.senderId!,
-      receiverId: currentConversation?.receiverId!,
-      conversationId: currentConversation?.conversationId!,
+      senderId: currentConversation.senderId,
+      receiverId: currentConversation.receiverId,
+      conversationId: currentConversation.conversationId,
       text: text,
       type: "text",
     };
 
     setMessages([...messages, message]);
+    setText("");
 
     try {
       socket?.current?.emit("sendMessage", message);
       await conversationService.addNewMessage(message);
     } catch (error) {
+      console.error("Error sending message:", error);
       throw error;
     }
-
-    // Make the api call
-
-    setText("");
   };
 
   return (

@@ -17,16 +17,21 @@ class ConversationService extends Api {
     senderId: string;
     receiverId: string;
   }): Promise<void> {
-    const response = await fetch(`${url}/conversation/add`, {
-      method: "POST",
-      body: JSON.stringify({
-        data,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    return response.json();
+    try {
+      const response = await fetch(`${url}/conversation/add`, {
+        method: "POST",
+        body: JSON.stringify({
+          data,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      return response.json();
+    } catch (error) {
+      console.error("Error creating conversation:", error);
+      throw error;
+    }
   }
 
   async getConversation(data: {
@@ -72,24 +77,31 @@ class ConversationService extends Api {
   // Add message
 
   addNewMessage = async (message: IMessage) => {
-    const response = await fetch(`${url}/message/add`, {
-      method: "POST",
-      body: JSON.stringify({
-        message,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    return response.json();
+    try {
+      const response = await fetch(`${url}/message/add`, {
+        method: "POST",
+        body: JSON.stringify({
+          message,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      return response.json();
+    } catch (error) {
+      console.error("Error adding message:", error);
+      throw error;
+    }
   };
 
   // Get messages of a conversation
   getMessages = async (conversationId: string) => {
     try {
       let response = await fetch(`${url}/message/${conversationId}`);
-      return response.json();
+      const data = await response.json();
+      return data || [];
     } catch (error) {
+      console.error("Error getting messages:", error);
       throw error;
     }
   };
